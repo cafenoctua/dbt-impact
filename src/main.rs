@@ -54,7 +54,7 @@ fn main() {
             let manifest = match Manifest::load(path) {
                 Ok(m) => m,
                 Err(e) => {
-                    eprintln!("エラー: {}", e);
+                    eprintln!("error: {e}");
                     std::process::exit(1);
                 }
             };
@@ -78,7 +78,7 @@ fn main() {
             let manifest = match Manifest::load(path) {
                 Ok(m) => m,
                 Err(e) => {
-                    eprintln!("エラー: {}", e);
+                    eprintln!("error: {e}");
                     std::process::exit(1);
                 }
             };

@@ -36,8 +36,7 @@ impl DependencyGraph {
     fn resolve_node_id(&self, name: &str) -> Result<String, ImpactError> {
         self.nodes
             .keys()
-            .filter(|k| k.ends_with(&format!(".{}", name)))
-            .next()
+            .find(|k| k.ends_with(&format!(".{name}")))
             .cloned()
             .ok_or_else(|| ImpactError::ModelNotFound(name.to_string()))
     }
@@ -50,10 +49,10 @@ impl DependencyGraph {
     ) -> Vec<(String, usize)> {
         use std::collections::{HashSet, VecDeque};
 
-        let root = match self.resolve_node_id(&name) {
+        let root = match self.resolve_node_id(name) {
             Ok(id) => id,
             Err(e) => {
-                eprintln!("error: {}", e);
+                eprintln!("error: {e}");
                 std::process::exit(1);
             }
         };
