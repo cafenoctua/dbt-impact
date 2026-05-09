@@ -71,10 +71,8 @@ impl DependencyGraph {
             result.push((node.clone(), d));
 
             // check depth limit
-            if let Some(max) = depth {
-                if d >= max {
-                    continue;
-                }
+            if let Some(max) = depth && d >= max {
+                continue;
             }
 
             // enqueue next nodes
