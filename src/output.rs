@@ -33,21 +33,15 @@ impl Formatter for TreeFormatter {
             let prefix: String = (0..*depth)
                 .map(|d| {
                     if d + 1 == *depth {
-                        if is_last {
-                            "└── "
-                        } else {
-                            "├── "
-                        }
+                        if is_last { "└── " } else { "├── " }
+                    } else if has_sibling_at[d + 1] {
+                        "│   "
                     } else {
-                        if has_sibling_at[d + 1] {
-                            "│   "
-                        } else {
-                            "    "
-                        }
+                        "    "
                     }
                 })
                 .collect();
-            lines.push(format!("{}{}", prefix, id));
+            lines.push(format!("{prefix}{id}"));
         }
 
         lines.join("\n")

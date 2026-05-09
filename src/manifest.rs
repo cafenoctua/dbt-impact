@@ -7,6 +7,7 @@ use crate::error::ImpactError;
 #[derive(Debug, Deserialize)]
 pub struct Manifest {
     pub nodes: HashMap<String, Node>,
+    #[allow(dead_code)]
     pub sources: HashMap<String, Source>,
     pub parent_map: HashMap<String, Vec<String>>,
     pub child_map: HashMap<String, Vec<String>>,
@@ -14,15 +15,21 @@ pub struct Manifest {
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct Node {
+    #[allow(dead_code)]
     unique_id: String,
+    #[allow(dead_code)]
     name: String,
+    #[allow(dead_code)]
     resource_type: String,
 }
 
 #[derive(Debug, Deserialize)]
 pub struct Source {
+    #[allow(dead_code)]
     unique_id: String,
+    #[allow(dead_code)]
     name: String,
+    #[allow(dead_code)]
     resource_type: String,
 }
 
