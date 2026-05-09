@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v12.json",
+    "dbt_version": "1.9.3",
+    "generated_at": "2025-01-01T00:00:00.000000Z",
+    "invocation_id": "00000000-0000-0000-0000-000000000000",
+    "env": {},
+    "project_name": "jaffle_shop",
+    "adapter_type": "duckdb"
+  },
+  "nodes": {
+    "model.jaffle_shop.stg_orders": {
+      "unique_id": "model.jaffle_shop.stg_orders",
+      "name": "stg_orders",
+      "resource_type": "model",
+      "database": "jaffle_shop",
+      "schema": "main_staging"
+    },
+    "model.jaffle_shop.stg_customers": {
+      "unique_id": "model.jaffle_shop.stg_customers",
+      "name": "stg_customers",
+      "resource_type": "model",
+      "database": "jaffle_shop",
+      "schema": "main_staging"
+    },
+    "model.jaffle_shop.dim_customers": {
+      "unique_id": "model.jaffle_shop.dim_customers",
+      "name": "dim_customers",
+      "resource_type": "model",
+      "database": "jaffle_shop",
+      "schema": "main"
+    },
+    "model.jaffle_shop.fct_orders": {
+      "unique_id": "model.jaffle_shop.fct_orders",
+      "name": "fct_orders",
+      "resource_type": "model",
+      "database": "jaffle_shop",
+      "schema": "main"
+    },
+    "model.jaffle_shop.mart_revenue": {
+      "unique_id": "model.jaffle_shop.mart_revenue",
+      "name": "mart_revenue",
+      "resource_type": "model",
+      "database": "jaffle_shop",
+      "schema": "main_marts"
+    }
+  },
+  "sources": {},
+  "parent_map": {
+    "model.jaffle_shop.stg_orders": [],
+    "model.jaffle_shop.stg_customers": [],
+    "model.jaffle_shop.dim_customers": ["model.jaffle_shop.stg_customers"],
+    "model.jaffle_shop.fct_orders": [
+      "model.jaffle_shop.stg_orders",
+      "model.jaffle_shop.dim_customers"
+    ],
+    "model.jaffle_shop.mart_revenue": ["model.jaffle_shop.fct_orders"]
+  },
+  "child_map": {
+    "model.jaffle_shop.stg_orders": ["model.jaffle_shop.fct_orders"],
+    "model.jaffle_shop.stg_customers": ["model.jaffle_shop.dim_customers"],
+    "model.jaffle_shop.dim_customers": ["model.jaffle_shop.fct_orders"],
+    "model.jaffle_shop.fct_orders": ["model.jaffle_shop.mart_revenue"],
+    "model.jaffle_shop.mart_revenue": []
+  }
+}
