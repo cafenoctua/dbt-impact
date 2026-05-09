@@ -71,7 +71,9 @@ impl DependencyGraph {
             result.push((node.clone(), d));
 
             // check depth limit
-            if let Some(max) = depth && d >= max {
+            if let Some(max) = depth
+                && d >= max
+            {
                 continue;
             }
 
